@@ -1,0 +1,24 @@
+name: CI
+
+# This repo only holds files, so CI checks that they are intact.
+on:
+  pull_request:
+    branches: [development, main]
+  push:
+    branches: [development, main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check files
+        run: |
+          set -e
+          for f in $(git ls-files '*.apk' '*.zip'); do unzip -tq "$f"; done
+          for f in $(git ls-files '*.exe'); do file "$f" | grep -q 'PE32'; done
+          for f in $(git ls-files '*.json'); do python3 -m json.tool "$f" > /dev/null; done
+          for f in $(git ls-files '*.yaml' '*.yml'); do python3 -c 'import sys, yaml; yaml.safe_load(open(sys.argv[1]))' "$f"; done
