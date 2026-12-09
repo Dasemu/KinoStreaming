@@ -2,16 +2,14 @@ name: CI
 
 # This repo only holds files, so CI checks that they are intact.
 on:
-  pull_request:
-    branches: [development, main]
   push:
-    branches: [development, main]
+  pull_request:
 
 permissions:
   contents: read
 
 jobs:
-  check:
+  ci:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
